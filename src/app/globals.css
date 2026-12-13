@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-charcoal: #0A0A0A;
+    --color-charcoal-light: #171717;
+    --color-charcoal-muted: #262626;
+    --color-ivory: #F5F5F5;
+    --color-ivory-light: #FAFAFA;
+    --color-ivory-dark: #E5E5E5;
+    --color-emerald: #144A37;
+    --color-emerald-deep: #0A291E;
+    --color-emerald-light: #1E6B50;
+    --color-emerald-tint: #F0FDF4;
+    --color-gold: #C5A059;
+    --color-gold-light: #E5D5B8;
+    --color-gold-dark: #8F7142;
+    --color-grey-warm: #E5E5E5;
+    --color-grey-muted: #737373;
+
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #FAFAFA;
+    --text-primary: #0A0A0A;
+    --text-secondary: #525252;
+    --border-subtle: #E5E5E5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans), sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+  }
+}
+
+/* Typography Helpers */
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: var(--font-sans), sans-serif;
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari), serif;
+}
+
+/* Custom Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D4D4;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #737373;
+}
+
+/* Subtle image hover zoom */
+.zoom-on-hover {
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.group:hover .zoom-on-hover {
+  transform: scale(1.04);
+}
+
+/* Hide scrollbar for category / tabs horizontal swipe */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Continuous Running Marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Infinite Marquee Loop for Video Reels */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 40s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 45s linear infinite;
+}
+
+.pause-on-hover:hover .animate-marquee-left,
+.pause-on-hover:hover .animate-marquee-right {
+  animation-play-state: paused;
+}

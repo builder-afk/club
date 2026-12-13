@@ -1,0 +1,476 @@
+.hero {
+  --u: min(100vw / 1440, 100vh / 900);
+  --bg: #dee4e8;
+  --nav: #f5f7f8;
+  --ink: #18222d;
+  --muted: #56616a;
+  --sheet: var(--sheet-desktop);
+
+  /* Fills the screen under the nav; the products follow below. */
+  position: relative;
+  height: calc(100svh - var(--nav-h, 65px));
+  min-height: 340px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* Model */
+.plates {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 2048px;
+  height: 1360px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 2048px;
+  height: 1360px;
+  max-width: none;
+}
+
+.wear {
+  opacity: 0;
+}
+
+.wear.on {
+  opacity: 1;
+}
+
+/* Rail */
+.rail {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.packshot,
+.shot {
+  position: absolute;
+  background-image: var(--sheet);
+  background-repeat: no-repeat;
+}
+
+.packshot {
+  padding: 0;
+  border: 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.flyer {
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+/* Copy */
+.copy {
+  position: absolute;
+  left: calc(42 * var(--u));
+  top: calc(50% - 183 * var(--u));
+  z-index: 3;
+  /* Wide enough that a long title is not clipped while a shorter one rolls in. */
+  min-width: calc(440 * var(--u));
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: calc(11.4 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.mask {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.mask > span {
+  display: block;
+}
+
+.mask > .leaving {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.title {
+  margin-top: calc(16 * var(--u));
+  font-size: calc(55.7 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+}
+
+.price {
+  margin-top: calc(12 * var(--u));
+  font-size: calc(26.5 * var(--u));
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.shop {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  height: calc(42 * var(--u));
+  margin-top: calc(26 * var(--u));
+  padding: 0 calc(20 * var(--u));
+  border: 1px solid var(--ink);
+  font-size: calc(14.5 * var(--u));
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.shop:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.arrow {
+  flex: none;
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+}
+
+/* Pagination (positioned by the stage) */
+.dashes {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  gap: calc(5 * var(--u));
+  pointer-events: none;
+}
+
+.dashes > span {
+  width: calc(5 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: 2px;
+  background: rgba(24, 34, 45, 0.22);
+  transition: width 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.dashes > .dashOn {
+  width: calc(20 * var(--u));
+  background: var(--ink);
+}
+
+/* Decorative right-edge indicator */
+.scroller {
+  position: absolute;
+  top: calc(50% - 234 * var(--u));
+  right: calc(17 * var(--u));
+  z-index: 3;
+  width: calc(3 * var(--u));
+  height: calc(69 * var(--u));
+  border-radius: 3px;
+  background: linear-gradient(var(--ink) 50%, rgba(24, 34, 45, 0.1) 50%);
+}
+
+/* Cart pill */
+.pill {
+  position: absolute;
+  bottom: calc(52 * var(--u));
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  width: calc(530 * var(--u));
+  height: calc(60 * var(--u));
+  padding: 0 calc(10 * var(--u)) 0 calc(12 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: #fff;
+  box-shadow: 0 calc(6 * var(--u)) calc(24 * var(--u)) rgba(24, 34, 45, 0.08),
+    0 1px 2px rgba(24, 34, 45, 0.05);
+  transform: translateX(-50%);
+}
+
+.thumb {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(42 * var(--u));
+  height: calc(42 * var(--u));
+  border-radius: calc(4 * var(--u));
+  overflow: hidden;
+}
+
+.thumb > .shot {
+  position: static;
+  flex: none;
+}
+
+.meta {
+  flex: 1;
+  min-width: 0;
+  margin-left: calc(15 * var(--u));
+  line-height: 1.25;
+}
+
+.pillName {
+  overflow: hidden;
+  font-size: calc(13 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pillColor {
+  margin-top: calc(3 * var(--u));
+  color: var(--muted);
+  font-size: calc(11.5 * var(--u));
+}
+
+.size {
+  flex: none;
+  height: calc(32 * var(--u));
+  min-height: 28px;
+  margin-left: calc(10 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  border: 1px solid rgba(24, 34, 45, 0.2);
+  border-radius: calc(6 * var(--u));
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: max(calc(13 * var(--u)), 12px);
+  cursor: pointer;
+}
+
+.pillPrice {
+  margin-left: calc(14 * var(--u));
+  margin-right: calc(18 * var(--u));
+  font-size: calc(14 * var(--u));
+}
+
+.add {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  height: calc(40 * var(--u));
+  padding: 0 calc(15 * var(--u)) 0 calc(13 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background: var(--ink);
+  color: #fff;
+  font-size: calc(14 * var(--u));
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.add svg {
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+}
+
+.drag {
+  position: absolute;
+  right: calc(44 * var(--u));
+  bottom: calc(66 * var(--u));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  font-size: calc(14.5 * var(--u));
+  pointer-events: none;
+}
+
+/* Loading tiles */
+.tiles {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template: repeat(6, 1fr) / repeat(10, 1fr);
+  pointer-events: none;
+}
+
+.tiles > span {
+  /* Overlap by a hair so no seams show between tiles. */
+  margin: 0 -0.5px -0.5px 0;
+  background: var(--nav);
+}
+
+@media (max-width: 819.98px) {
+  .hero {
+    --u: calc(100vw / 390);
+    --sheet: var(--sheet-phone);
+  }
+
+  .plates {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(transparent, #000 9%, #000 84%, transparent 94.5%);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(transparent, #000 9%, #000 84%, transparent 94.5%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .copy {
+    top: 24px;
+    right: 20px;
+    left: 20px;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+  }
+
+  .title {
+    margin-top: 12px;
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .price {
+    margin-top: 8px;
+    font-size: 19px;
+  }
+
+  .shop {
+    gap: 10px;
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13.5px;
+  }
+
+  .arrow {
+    width: 15px;
+    height: 15px;
+  }
+
+  .dashes {
+    gap: 4px;
+  }
+
+  .dashes > span {
+    width: 5px;
+    height: 2px;
+  }
+
+  .dashes > .dashOn {
+    width: 18px;
+  }
+
+  .scroller,
+  .drag {
+    display: none;
+  }
+
+  .pill {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    width: auto;
+    height: 58px;
+    padding: 0 9px 0 10px;
+    border-radius: 12px;
+    transform: none;
+  }
+
+  .thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+  }
+
+  .meta {
+    margin-left: 10px;
+  }
+
+  .pillName {
+    font-size: 12px;
+  }
+
+  .pillColor {
+    margin-top: 2px;
+    font-size: 11px;
+  }
+
+  .size {
+    margin-left: 6px;
+  }
+
+  /* The big price above already shows it; the name needs the room. */
+  .pillPrice {
+    display: none;
+  }
+
+  .add {
+    margin-left: 8px;
+  }
+
+  .add {
+    gap: 8px;
+    height: 40px;
+    padding: 0 13px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .add svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .tiles {
+    grid-template: repeat(9, 1fr) / repeat(5, 1fr);
+  }
+
+  .tiles > span:nth-child(n + 46) {
+    display: none;
+  }
+}
+
+@media (max-width: 819.98px) and (max-height: 519.98px) {
+  .copy {
+    top: 12px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+
+  .shop {
+    height: 34px;
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tiles {
+    display: none;
+  }
+
+  .dashes > span,
+  .shop {
+    transition: none;
+  }
+}
